@@ -2,33 +2,33 @@
 #include "Sonar.h"
 #include "config.h"
 
-SonarSensor::SonarSensor(unsigned trig_pin, unsigned echo_pin) : trig_pin(trig_pin), echo_pin(echo_pin){
-    pinMode(trig_pin, OUTPUT);
+SonarSensor::SonarSensor(int echo_pin, int trig_pin, long maxTime) : echo_pin(echo_pin), trig_pin(trig_pin), timeOut(maxTime), temperature(20){
     pinMode(echo_pin, INPUT);
-    temperature = 20;
+    pinMode(trig_pin, OUTPUT);
 };
 
-void SonarSensor::setTemperature(float temp){
-    this->temperature = temp;
-}
+void SonarSensor::setTemperature(float temperature){
+    this->temperature = temperature;
+};
 
 float SonarSensor::getSoundSpeed(){
     return 331.5 + 0.6*temperature;
 }
 
 float SonarSensor::getDistance(){
-    digitalWrite(trig_pin,LOW);
+    digitalWrite(trig_pin, LOW);
     delayMicroseconds(3);
-    digitalWrite(trig_pin,HIGH);
+    digitalWrite(trig_pin, HIGH);
     delayMicroseconds(5);
-    digitalWrite(trig_pin,LOW);
-    
-    float tUS = pulseIn(echo_pin, HIGH, TIME_OUT_SONAR);
-    if (tUS == 0) {
-        return -1;
-    } else {
-        float t = tUS / 1000.0 / 1000.0 / 2;
+    digitalWrite(trig_pin, LOW);
+
+    float tUS = pulseIn(echo_pin, HIGH, timeOut);
+    if(tUS == 0){
+        return NO_OBJ_DETECTED;
+    } else{
+        float t = tUS / 1000.0 / 2;
         float d = t*getSoundSpeed();
-        return d;  
+        return d;
     }
+
 }
