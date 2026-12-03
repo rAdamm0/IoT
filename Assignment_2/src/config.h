@@ -14,5 +14,7 @@
 #define ON_PIN -
 #define ALARM_PIN -
 
+#define VCC ((float)5)
+#define TIME_OUT_SONAR 20
 
 #endif

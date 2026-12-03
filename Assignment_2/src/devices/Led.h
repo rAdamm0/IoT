@@ -6,9 +6,13 @@
 class Led:public Light
 {
 private:
-    int pin;
-    bool isOn();
-public:
     Led(int pin);
+    bool isOn();
+    void switchOn();
+    void switchOff();
+public:
+    int pin;
+    bool on;
+    long lastChange;
 };
 #endif

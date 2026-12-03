@@ -3,7 +3,7 @@
 class Light
 {
 public:
-    void switchOn();
-    void switchOff();
+    virtual void switchOn() = 0;
+    virtual void switchOff() = 0;
 };
 #endif
